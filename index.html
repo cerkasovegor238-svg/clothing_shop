@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Store - Telegram Mini App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">🛍️ Fashion Store</h1>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="catalog">Каталог</button>
+                <button class="tab-btn" data-tab="favorites">Избранное</button>
+                <button class="tab-btn admin-only" data-tab="admin">Админ</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="content">
+        <!-- Секция каталога -->
+        <section id="catalog" class="section active">
+            <div class="filters">
+                <select id="category-filter" class="filter-select">
+                    <option value="">Все категории</option>
+                    <option value="men">Мужская одежда</option>
+                    <option value="women">Женская одежда</option>
+                    <option value="accessories">Аксессуары</option>
+                </select>
+                <input type="text" id="search-input" class="search-input" placeholder="Поиск товаров...">
+            </div>
+
+            <div id="products-grid" class="products-grid">
+                <!-- Товары будут загружены здесь -->
+            </div>
+        </section>
+
+        <!-- Секция избранного -->
+        <section id="favorites" class="section">
+            <h2>❤️ Избранное</h2>
+            <div id="favorites-list" class="products-grid"></div>
+        </section>
+
+        <!-- Админ панель -->
+        <section id="admin" class="section admin-section">
+            <h2>⚙️ Панель администратора</h2>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" data-admin-tab="list">Список товаров</button>
+                <button class="admin-tab-btn" data-admin-tab="add">Добавить товар</button>
+                <button class="admin-tab-btn" data-admin-tab="edit">Редактировать</button>
+            </div>
+
+            <!-- Список товаров -->
+            <div id="admin-list" class="admin-content active">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Цена</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-products-list"></tbody>
+                </table>
+            </div>
+
+            <!-- Добавить товар -->
+            <div id="admin-add" class="admin-content">
+                <form id="add-product-form" class="product-form">
+                    <input type="text" id="new-name" placeholder="Название товара" required>
+                    <select id="new-category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="men">Мужская одежда</option>
+                        <option value="women">Женская одежда</option>
+                        <option value="accessories">Аксессуары</option>
+                    </select>
+                    <input type="number" id="new-price" placeholder="Цена (₽)" min="0" required>
+                    <textarea id="new-description" placeholder="Описание товара..." rows="3"></textarea>
+                    <button type="submit" class="btn btn-primary">Добавить товар</button>
+                </form>
+            </div>
+
+            <!-- Редактировать -->
+            <div id="admin-edit" class="admin-content">
+                <form id="edit-product-form" class="product-form">
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="edit-name" placeholder="Название товара" required>
+                    <select id="edit-category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="men">Мужская одежда</option>
+                        <option value="women">Женская одежда</option>
+                        <option value="accessories">Аксессуары</option>
+                    </select>
+                    <input type="number" id="edit-price" placeholder="Цена (₽)" min="0" required>
+                    <textarea id="edit-description" placeholder="Описание товара..." rows="3"></textarea>
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    <button type="button" class="btn btn-danger" onclick="cancelEdit()">Отмена</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для фото -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Загрузить фото</h3>
+            <input type="file" id="photo-upload" accept="image/*">
+            <img id="photo-preview" style="max-width: 200px; display: none;">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
